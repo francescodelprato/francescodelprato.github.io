@@ -4,6 +4,18 @@ import Base from "../../layouts/Base.astro";
 const wp = [
 
   {
+    id: "who-bears-the-markdown",
+    title: "Who Bears the Markdown?",
+    summary: "Differences in markdowns among coworkers mainly affect how pay is distributed. Persistent differences across firms also reduce output.",
+    coauthors: [
+      { name: "Edoardo Maria Acabbi", url: "https://eacabbi.github.io/" },
+      { name: "Andrea Alati", url: "https://andrealati.github.io/" },
+    ],
+    description: "We estimate a production function on Portuguese administrative data to measure each worker's markdown (marginal product over pay) without a wage-setting model. We find that marginal products vary mostly across firms and pay mostly across workers, so markdowns differ widely both within and across employers. Inside the firm, coworker differences account for 39 percent of markdown variance and mainly affect pay distribution rather than output. Across firms, pay is only 2.4 percent higher where the same worker produces 10 percent more, and cutting persistent cross-firm markdown variance by 10 percent raises value added by 4.7 percent. Existing models of monopsony and compensating differentials reproduce only a small share of these costly cross-firm differences.",
+    pdf: "/wf-markdown.pdf",
+  },
+
+  {
     title: "Generalized AKM: Flexible Controls and Interactions in Wage Decompositions",
     summary: "A flexible wage decomposition shows how the choice of controls changes the inequality attributed to workers, firms, and sorting.",
     coauthors: [
@@ -104,17 +116,6 @@ const wip = [
   },
 
   {
-    title: "Who Bears the Markdown?",
-    summary: "Worker-level markdowns reveal how labor-market power is distributed across workers within and between firms.",
-    coauthors: [
-  { name: "Edoardo M. Acabbi", url: "https://eacabbi.github.io/" },
-  { name: "Andrea Alati", url: "https://andrealati.github.io/" },
-    ],
-    notes: "> Draft available on request",
-    description: "Which workers receive the smallest share of their contribution to production? We estimate individual markdowns in matched Portuguese worker–firm data for 2004–2023 by comparing production claims, estimated without pay data, with annualized earnings. Firm-year averages miss almost one third of log-markdown variation. Persistent firm differences account for 72 percent of log-markdown variance and worker differences for 28 percent. Markdown differences relative to coworkers persist after workers change employers. Worker and firm components partly offset: workers with high markdown components tend to work at firms with low ones. Grouping firms into broad classes loses most of this negative sorting. A rise in firm-specific export demand initially increases claims more than pay, temporarily widening markdowns.",
-  },
-
-  {
     title: "Optimal Ramsey Taxation with Social Security",
     summary: "A model of taxation and social security examines how retirement systems shape optimal taxes and redistribution.",
     coauthors: [
@@ -175,7 +176,7 @@ const isStatusNote = (note) =>
     </div>
     <div class="divide-y divide-neutral-200 dark:divide-neutral-800">
       {wp.map((project) => (
-        <article class="py-5 first:pt-0 sm:py-6">
+        <article id={project.id} class="scroll-mt-6 py-5 first:pt-0 sm:py-6">
           <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
             <div>
               <h2 class="text-lg font-semibold leading-snug tracking-tight text-black dark:text-white sm:text-xl">
