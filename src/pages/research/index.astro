@@ -158,10 +158,10 @@ const title = "Working Papers and Work in Progress";
 const description = "A collection of working papers and work in progress by the author.";
 const getProjectLinks = (project) =>
   [
-    { key: "pdf", label: "PDF" },
+    { key: "pdf", icon: "/paper-icons/pdf.svg", label: "PDF" },
     { key: "ssrn", label: "SSRN" },
     { key: "wp", label: "Discussion paper" },
-    { key: "arxiv", label: "arXiv" },
+    { key: "arxiv", icon: "/paper-icons/arxiv.svg", label: "arXiv" },
   ].filter(({ key }) => project[key]);
 const getProjectNotes = (project) =>
   (Array.isArray(project.notes) ? project.notes : project.notes ? [project.notes] : [])
@@ -216,8 +216,9 @@ const isStatusNote = (note) =>
                   aria-label={`${link.label} for ${project.title}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex min-h-10 items-center rounded-full border border-neutral-300 px-3 text-sm font-medium text-neutral-700 transition-colors hover:border-[#2F75B5] hover:text-[#2F75B5] dark:border-neutral-700 dark:text-neutral-300 dark:hover:border-[#37A0CB] dark:hover:text-[#37A0CB]"
+                  class="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-neutral-300 px-3 text-sm font-medium text-neutral-700 transition-colors hover:border-[#2F75B5] hover:text-[#2F75B5] dark:border-neutral-700 dark:text-neutral-300 dark:hover:border-[#37A0CB] dark:hover:text-[#37A0CB]"
                 >
+                  {link.icon && <img src={link.icon} width="17" height="17" alt="" class="opacity-75 dark:invert" />}
                   {link.label}
                 </a>
               ))}
