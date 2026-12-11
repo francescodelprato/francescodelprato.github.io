@@ -2,6 +2,24 @@
 import { Image } from "astro:assets";
 import { socialLinks } from "../config";
 import Base from "../layouts/Base.astro";
+
+const news = [
+  {
+    label: "Revised working paper",
+    date: "2026-12-11",
+    title: "Workplace Injury Risk and the Gender Wage Gap",
+    href: "/research/#workplace-injury-risk",
+    coauthors: "Salvatore Lattanzio",
+  },
+  {
+    label: "New working paper",
+    date: "2026-12-07",
+    title: "Who Bears the Markdown?",
+    href: "/research/#who-bears-the-markdown",
+    coauthors: "Edoardo Maria Acabbi and Andrea Alati",
+  },
+];
+const newsDate = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
 ---
 
 <Base>
@@ -28,17 +46,19 @@ import Base from "../layouts/Base.astro";
 
   <section class="mt-8 rounded-lg border border-neutral-200 bg-neutral-50 px-5 py-4 dark:border-neutral-800 dark:bg-neutral-900 sm:mt-10" aria-labelledby="news-heading">
     <h2 id="news-heading" class="text-xl font-medium tracking-tight">News</h2>
-    <ul class="mt-3 border-t border-neutral-200 pt-3 dark:border-neutral-800">
-      <li>
-        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-neutral-600 dark:text-neutral-400">
-          <span class="font-medium">New working paper</span>
-          <time datetime="2026-12-07">7 December 2026</time>
-        </div>
-        <h3 class="mt-1 text-lg font-semibold leading-snug tracking-tight">
-          <a class="text-[#2F75B5] hover:underline dark:text-[#37A0CB]" href="/research/#who-bears-the-markdown" data-astro-reload>Who Bears the Markdown?</a>
-        </h3>
-        <p class="mt-1 text-sm leading-snug text-neutral-600 dark:text-neutral-400">With Edoardo Maria Acabbi and Andrea Alati</p>
-      </li>
+    <ul class="mt-3">
+      {news.map((item) => (
+        <li class="border-t border-neutral-200 py-3 last:pb-0 dark:border-neutral-800">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-neutral-600 dark:text-neutral-400">
+            <span class="font-medium">{item.label}</span>
+            <time datetime={item.date}>{newsDate.format(new Date(item.date))}</time>
+          </div>
+          <h3 class="mt-1 text-lg font-semibold leading-snug tracking-tight">
+            <a class="text-[#2F75B5] hover:underline dark:text-[#37A0CB]" href={item.href} data-astro-reload>{item.title}</a>
+          </h3>
+          <p class="mt-1 text-sm leading-snug text-neutral-600 dark:text-neutral-400">With {item.coauthors}</p>
+        </li>
+      ))}
     </ul>
   </section>
 
