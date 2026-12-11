@@ -4,6 +4,19 @@ import Base from "../../layouts/Base.astro";
 const wp = [
 
   {
+    id: "workplace-injury-risk",
+    title: "Workplace Injury Risk and the Gender Wage Gap",
+    summary: "Workplace safety explains 2 percent of the gender wage gap in Italy, almost entirely because men and women work in jobs with different injury risks.",
+    coauthors: [{ name: "Salvatore Lattanzio", url: "https://sites.google.com/view/salvatore-lattanzio/home?authuser=0" }],
+    notes: [
+      "> Rockwool Foundation Discussion Papers No. 081/26",
+    ],
+    description:
+      "Men suffer workplace injuries far more often than women. Is part of the gender wage gap compensation for this risk? Using Italian worker, firm, and injury data, we estimate two-way fixed effects models of pay and injuries across firms and broad occupations and decompose employer–occupation pay into pay–schedule and allocation components. Riskier jobs pay more, similarly for men and women, and workplace safety explains 5 percent of the employer–occupation pay gap or 2 percent of the overall gender wage gap, almost entirely through allocation.",
+    pdf: "/Gender_injury.pdf",
+  },
+
+  {
     id: "who-bears-the-markdown",
     title: "Who Bears the Markdown?",
     summary: "Differences in markdowns among coworkers mainly affect how pay is distributed. Persistent differences across firms also reduce output.",
@@ -39,20 +52,6 @@ const wp = [
       "We develop a model of staged entry: to operate, monopolistically competitive firms must pay two sequential entry costs, each time acquiring a more informative signal of future performance. This model yields two implications for fiscal policy. First, the equilibrium outcome is constrained-efficient if preferences are CES and entry costs are exogenous. Second, when entry costs depend on how many firms pass any entry stage (due to positive knowledge spillovers or negative congestion effects) the resulting externalities can be offset via Pigouvian taxes or subsidies that are timed around the relevant entry decisions. A calibration exercise based on U.S. firm-entry data shows that these policies would raise welfare through a wider pool of entrants and sharper selection of productive firms.",
     pdf: "/screening_welfare.pdf",
     arxiv: "https://arxiv.org/abs/2505.24460",
-  },
-
-   {
-    id: "workplace-injury-risk",
-    title: "Workplace Injury Risk and the Gender Wage Gap",
-    summary: "Workplace safety explains 2 percent of the gender wage gap in Italy, almost entirely because men and women work in jobs with different injury risks.",
-    coauthors: [{ name: "Salvatore Lattanzio", url: "https://sites.google.com/view/salvatore-lattanzio/home?authuser=0" }],
-    notes: [
-      "> Rockwool Foundation Discussion Papers No. 081/26",
-    ],
-    description:
-      "Men suffer workplace injuries far more often than women. Is part of the gender wage gap compensation for this risk? Using Italian worker, firm, and injury data, we estimate two-way fixed effects models of pay and injuries across firms and broad occupations and decompose employer–occupation pay into pay–schedule and allocation components. Riskier jobs pay more, similarly for men and women, and workplace safety explains 5 percent of the employer–occupation pay gap or 2 percent of the overall gender wage gap, almost entirely through allocation.",
-    pdf: "/Gender_injury.pdf",
-    wp: "https://www.rfberlin.com/wp-content/uploads/2026/03/26081.pdf",
   },
 
    {
@@ -161,7 +160,6 @@ const getProjectLinks = (project) =>
   [
     { key: "pdf", icon: "/paper-icons/pdf.svg", label: "PDF" },
     { key: "ssrn", label: "SSRN" },
-    { key: "wp", label: "Discussion paper" },
     { key: "arxiv", icon: "/paper-icons/arxiv.svg", label: "arXiv" },
   ].filter(({ key }) => project[key]);
 const getProjectNotes = (project) =>
